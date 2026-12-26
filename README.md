@@ -7,7 +7,7 @@ A desk clock, weather display and WiiM remote for the
 
 - Large clock, date and weather
 - Album art, title, artist and progress for whatever the WiiM is playing
-- Play/pause, previous, next, volume and your WiiM presets
+- Play/pause, previous, next, volume and your WiiM presets as Favourites
 - Mute, shuffle, repeat, input, output and sleep timer (under **More**)
 - Swipe left or right to switch to another WiiM
 - Finds WiiM devices on your network and follows them if their IP address changes
@@ -36,25 +36,25 @@ An existing Presto `secrets.py` is imported on first run.
 
 ## Using it
 
-The resting screen is a large clock with the weather, or the album art (with time
-and temperature) while music with artwork is playing. Tap for the controls; it
-returns after 30 seconds.
+The resting screen is a large clock with the weather. While music with artwork is
+playing it shows the artwork instead:
 
-| To | Tap |
+1. A new song shows the title, artist, album and time for 10 seconds, then only the artwork.
+2. Tap the artwork to bring those details back.
+3. Tap again for the controls, which hide after 10 seconds.
+
+| With the controls up | Tap |
 | --- | --- |
-| Choose a different WiiM | the device name |
+| Your presets | **Favourites** |
+| A different WiiM | **Switch WiiM**, or swipe left or right |
 | Mute, shuffle, repeat, input, output, sleep timer | **More** |
-| Switch to the next WiiM | swipe left or right |
-| Change Wi-Fi, town or brightness | **More**, then **Wi-Fi and settings** |
-| Show the controls | the clock or the artwork |
-| See all presets | **Presets** while the controls are showing |
-| Go back to the big clock | the time, top left of the artwork |
+| Wi-Fi, town or brightness | **More**, then **Wi-Fi and settings** |
+| The big clock | the time, top left |
 
 ## Watchdog
 
 A watchdog restarts the Presto if it ever stops responding, and notes what it was
 doing in `crash.log` (`mpremote cat :crash.log`).
-
 ## Privacy
 
 Settings, including Wi-Fi passwords, are stored unencrypted in `config.json` on

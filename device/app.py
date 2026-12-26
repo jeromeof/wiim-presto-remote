@@ -22,6 +22,7 @@ import wiim
 import wiimproto
 
 CONTROLS_MS = 10000
+DETAILS_MS = 10000  # track details stay over the artwork this long
 ACTIVE_MS = 30000  # after a tap, how long before returning to the resting screen
 OVERLAY_MS = 30000  # menus close themselves
 PAUSE_TO_CLOCK_MS = 30000
@@ -31,9 +32,9 @@ def since(ticks):
     return time.ticks_diff(time.ticks_ms(), ticks)
 
 
-def art_top(height):
-    """Centre small art between the top bar and the track panel."""
-    return 48 + (344 - height) // 2 if height <= 344 else (480 - height) // 2
+def art_top(height, full=False):
+    """Centre the art on the screen, or between the top bar and the track panel."""
+    return 48 + (344 - height) // 2 if height <= 344 and not full else (480 - height) // 2
 
 
 class App:
@@ -55,7 +56,7 @@ class App:
         self.portal, self.ssid = None, ""
         self.online, self.time_ok = False, False
         self.touched = self.opened = self.stopped = self.position_at = time.ticks_ms()
-        self.controls_until = self.active_until = self.touched
+        self.controls_until = self.active_until = self.details_until = self.touched
         self.wake = asyncio.Event()  # poll the WiiM now
 
     # ---- helpers the screens use
@@ -66,13 +67,25 @@ class App:
     def controls_visible(self):
         return time.ticks_diff(self.controls_until, time.ticks_ms()) > 0
 
+    def level(self):
+        """How much to lay over the artwork: "art" (nothing), "details" or "controls"."""
+        if self.controls_visible() or not self.art:
+            return "controls"
+        if self.track.get("state") != "play" or time.ticks_diff(self.details_until, time.ticks_ms()) > 0:
+            return "details"
+        return "art"
+
+    def reveal(self):
+        self.details_until = time.ticks_add(time.ticks_ms(), DETAILS_MS)
+        self.dirty = True
+
     def position(self):
         position = self.track.get("position", 0)
         if self.track.get("state") == "play":
             position += since(self.position_at)
         return position
 
-    def draw_art(self):
+    def draw_art(self, full=False):
         if not self.art:
             return False
         guard.mark(guard.DECODING)
@@ -81,7 +94,7 @@ class App:
                 import pngdec
                 self.png = self.png or pngdec.PNG(self.presto.display)
                 self.png.open_RAM(self.art)
-                self.png.decode((480 - self.png.get_width()) // 2, art_top(self.png.get_height()))
+                self.png.decode((480 - self.png.get_width()) // 2, art_top(self.png.get_height(), full))
             else:
                 import jpegdec
                 self.jpeg = self.jpeg or jpegdec.JPEG(self.presto.display)
@@ -92,7 +105,7 @@ class App:
                                    (jpegdec.JPEG_SCALE_EIGHTH, 8)):
                     if max(w, h) // div > 640:
                         scale, div = option, by
-                self.jpeg.decode((480 - w // div) // 2, art_top(h // div), scale)
+                self.jpeg.decode((480 - w // div) // 2, art_top(h // div, full), scale)
             return True
         except Exception as error:
             print("art:", error)
@@ -176,6 +189,8 @@ class App:
             self.show(value)
         elif name == "controls":
             self.open_controls()
+        elif name == "reveal":
+            self.reveal()
         elif name in ("presets", "inputs", "outputs", "timer"):
             self.show(name)
         elif name == "menu":
@@ -408,6 +423,9 @@ class App:
             self.stopped = time.ticks_ms()
         changed = any(track[k] != old.get(k) for k in ("state", "title", "artist", "album", "art", "volume", "source", "mute", "loop", "input"))
         self.track, self.position_at = track, time.ticks_ms()
+        new_song = any(track[k] != old.get(k) for k in ("title", "artist"))
+        if new_song or (track["state"] == "play" and old.get("state") != "play"):
+            self.reveal()
         if changed:
             self.dirty = True
         if self.screen in ("home", "clock", "playing", "message"):
@@ -488,7 +506,7 @@ class App:
             await asyncio.sleep(0.02)
 
     async def screen_task(self):
-        minute, second, controls, report = None, 0, False, time.ticks_ms()
+        minute, second, level, report = None, 0, "", time.ticks_ms()
         while True:
             guard.beat()
             if since(report) > 60000:
@@ -498,8 +516,8 @@ class App:
             now = self.local_time()[4]
             if now != minute:
                 minute, self.dirty = now, True
-            if controls != self.controls_visible():
-                controls, self.dirty = not controls, True
+            if level != self.level():
+                level, self.dirty = self.level(), True
             if self.screen in ("menu", "presets", "devices", "inputs", "outputs", "timer") and since(self.opened) > OVERLAY_MS:
                 self.home()
             if self.screen in ("home", "clock", "playing") and not self.engaged():
@@ -511,9 +529,9 @@ class App:
                     self.render()
                 except Exception as error:
                     sys.print_exception(error)
-            elif self.screen == "playing" and since(second) > 1000:
+            elif self.screen == "playing" and level != "art" and since(second) > 1000:
                 second = time.ticks_ms()
-                top = 376 if controls or not self.art else 468
+                top = 376 if level == "controls" else 468
                 screens.progress(self.canvas, self, top)
                 self.presto.partial_update(0, top, 480, 8)
             await asyncio.sleep(0.05)

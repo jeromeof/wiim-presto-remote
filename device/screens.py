@@ -90,18 +90,23 @@ def clock(c, app):
 
 def playing(c, app):
     track = app.track
-    has_art = app.draw_art()
+    level = app.level()
+    has_art = app.draw_art(level == "art")
+    if has_art and level == "art":
+        c.target(0, 0, W, H, ("reveal",))
+        return
     title = track.get("title") or track.get("source") or "Playing"
     artist = track.get("artist", "")
-    controls = app.controls_visible() or not has_art
+    controls = level == "controls" or not has_art
 
     c.box(0, 0, W, 48, BG)
     c.text(clock_text(app), 10, 38, 44, WHITE, 140)
     if app.weather:
         c.degrees(app.weather["temp"], 146, 38, 44, ACCENT)
     c.text(app.config["device"].get("name", ""), 470, 30, 20, SOFT, 220, "right")
-    c.target(0, 0, 230, 56, ("show", "home"))
-    c.target(240, 0, 240, 56, ("devices",))
+    if controls:
+        c.target(0, 0, 230, 56, ("show", "home"))
+        c.target(240, 0, 240, 56, ("devices",))
 
     if not has_art:
         c.text(title, W // 2, 190, 44, WHITE, 450, "center")
@@ -118,12 +123,13 @@ def playing(c, app):
     progress(c, app, top + 76)
     if controls:
         transport(c, app, top + 90, 54)
-        c.button(8, top + 150, 150, 28, ("presets",), "Presets", size=20)
-        c.button(166, top + 150, 150, 28, ("menu",), "More", size=20)
-        volume = "Muted" if track.get("mute") else "Volume %d" % track.get("volume", 0)
-        c.text(volume, 468, top + 171, 20, SOFT, 140, "right")
+        c.button(8, top + 148, 142, 30, ("presets",), "Favourites", size=20)
+        c.button(158, top + 148, 150, 30, ("devices",), "Switch WiiM", size=20)
+        c.button(316, top + 148, 74, 30, ("menu",), "More", size=20)
+        volume = "Muted" if track.get("mute") else "Vol %d" % track.get("volume", 0)
+        c.text(volume, 472, top + 171, 20, SOFT, 76, "right")
     else:
-        c.target(0, 56, W, H - 56, ("controls",))
+        c.target(0, 0, W, H, ("controls",))
 
 
 def progress(c, app, y):
@@ -134,10 +140,10 @@ def progress(c, app, y):
 
 
 def presets(c, app):
-    c.text("Presets", 12, 34, 30)
+    c.text("Favourites", 12, 34, 30)
     c.button(372, 4, 100, 40, ("back",), "Back", size=22)
     if not app.presets:
-        c.text("No presets on this WiiM", W // 2, 240, 26, SOFT, 460, "center")
+        c.text("No presets saved on this WiiM", W // 2, 240, 26, SOFT, 460, "center")
     for index, (number, name) in enumerate(app.presets[:12]):
         x, y = 8 + (index % 2) * 236, 56 + (index // 2) * 70
         c.button(x, y, 228, 62, ("preset", number), name, size=22)

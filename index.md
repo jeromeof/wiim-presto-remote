@@ -49,8 +49,10 @@ so there are no IP addresses to type.
 | --- | --- | --- |
 | <img src="images/presto-presets.png" width="240" alt="Presto presets"> | <img src="images/presto-inputs.png" width="240" alt="Presto inputs"> | <img src="images/presto-more.png" width="240" alt="Presto options"> |
 
-Tap for the controls, and swipe left or right to move to the next WiiM. **More** has mute,
-shuffle, repeat, input, output and sleep timer.
+A new song shows its details for 10 seconds, then only the album art. Tap the art to bring the
+details back, and tap again for playback controls, **Favourites** (the WiiM's presets),
+**Switch WiiM** and **More** (mute, shuffle, repeat, input, output and sleep timer).
+Swiping left or right also moves to the next WiiM.
 
 ## Weather and time
 
