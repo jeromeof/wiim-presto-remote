@@ -1,0 +1,10 @@
+.arduino/
+.build*
+dist/
+shots/
+factory-backup/
+*.bin
+__pycache__/
+secrets.py
+config.json
+.DS_Store

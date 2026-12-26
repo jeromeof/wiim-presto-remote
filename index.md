@@ -1,0 +1,59 @@
+# WiiM Presto remote
+
+A desk clock, weather display and WiiM remote for the Pimoroni Presto: album art and track
+details, playback controls, presets, inputs and outputs. No phone, hub or cloud account.
+
+| <img src="images/presto-art.png" width="240" alt="Album art"> | <img src="images/presto-controls.png" width="240" alt="Controls"> | <img src="images/presto-clock.png" width="240" alt="Clock, weather and presets"> |
+| --- | --- | --- |
+
+Prefer a round knob? See [WiiM circular remote](https://github.com/jeromeof/wiim-circular-remote).
+
+## What to buy
+
+- [Pimoroni Presto](https://shop.pimoroni.com/products/presto): 4" square 480x480 touch screen.
+  About US$75 (December 2026).
+- A USB data cable, and afterwards any USB charger of 1 A or more.
+- A WiiM on the same network, and 2.4 GHz Wi-Fi.
+
+## Load the app
+
+The Presto comes with Pimoroni's MicroPython. If yours no longer has it, install it from
+[Pimoroni's releases](https://github.com/pimoroni/presto/releases). Then:
+
+```sh
+pip install mpremote
+git clone https://github.com/jeromeof/wiim-presto-remote
+cd wiim-presto-remote
+tools/deploy.sh
+```
+
+This replaces `main.py` on the Presto. The Presto version has frozen a few times during
+development; a watchdog restarts it and records what it was doing, but it has not always recovered.
+
+## Pairing: Wi-Fi and your WiiM
+
+With no Wi-Fi saved, the screen shows a QR code. Scan it with your phone (or join the
+hotspot with the password on screen), then fill in your network. It then searches for WiiMs,
+so there are no IP addresses to type.
+
+| Setup | Choose a WiiM |
+| --- | --- |
+| <img src="images/presto-pairing.png" width="240" alt="Setup screen with QR code"> | <img src="images/presto-choose-wiim.png" width="240" alt="List of WiiMs"> |
+
+## Using it
+
+| Album art | Controls | Clock, weather and presets |
+| --- | --- | --- |
+| <img src="images/presto-art.png" width="240" alt="Presto showing album art"> | <img src="images/presto-controls.png" width="240" alt="Presto playback controls"> | <img src="images/presto-clock.png" width="240" alt="Presto clock, weather and presets"> |
+
+| Presets | Inputs | More |
+| --- | --- | --- |
+| <img src="images/presto-presets.png" width="240" alt="Presto presets"> | <img src="images/presto-inputs.png" width="240" alt="Presto inputs"> | <img src="images/presto-more.png" width="240" alt="Presto options"> |
+
+Tap for the controls, and swipe left or right to move to the next WiiM. **More** has mute,
+shuffle, repeat, input, output and sleep timer.
+
+## Weather and time
+
+Weather comes from [Open-Meteo](https://open-meteo.com/) for the town you enter at setup.
+Wi-Fi details are stored unencrypted on the device.
