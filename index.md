@@ -27,8 +27,7 @@ cd wiim-presto-remote
 tools/deploy.sh
 ```
 
-This replaces `main.py` on the Presto. The Presto version has frozen a few times during
-development; a watchdog restarts it and records what it was doing, but it has not always recovered.
+This replaces `main.py` on the Presto.
 
 ## Pairing: Wi-Fi and your WiiM
 

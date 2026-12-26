@@ -50,10 +50,10 @@ returns after 30 seconds.
 | See all presets | **Presets** while the controls are showing |
 | Go back to the big clock | the time, top left of the artwork |
 
-## If it freezes
+## Watchdog
 
-A watchdog restarts the Presto and notes what it was doing in `crash.log`
-(`mpremote cat :crash.log`).
+A watchdog restarts the Presto if it ever stops responding, and notes what it was
+doing in `crash.log` (`mpremote cat :crash.log`).
 
 ## Privacy
 
@@ -75,8 +75,6 @@ python3 tools/screenshot.py shots wait:30 shot:screen    # screenshot a connecte
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0, free for
 non-commercial use). `device/Roboto-Medium.af` is Roboto (Apache 2.0), converted
 for PicoVector and distributed by [Pimoroni](https://github.com/pimoroni/presto).
-
-This version has frozen a few times during development; the watchdog has not always recovered it.
 
 ## Licence
 
