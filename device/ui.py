@@ -59,8 +59,9 @@ class Canvas:
             return
         text = self.fit(str(text), size, width)
         if align != "left":
-            used = self.width(text, size)
-            x -= used // 2 if align == "center" else used
+            self.vector.set_font_size(size)
+            left, _, used, _ = self.vector.measure_text(text)  # the ink starts `left` in from x
+            x -= left + (used / 2 if align == "center" else used)
         self.pen(color)
         self.vector.set_font_size(size)
         self.vector.text(text, int(x), int(y))

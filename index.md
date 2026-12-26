@@ -41,13 +41,21 @@ so there are no IP addresses to type.
 
 ## Using it
 
-| Album art | Controls | Clock, weather and presets |
+| Clock and weather | New song: details | 10 seconds later |
 | --- | --- | --- |
-| <img src="images/presto-art.png" width="240" alt="Presto showing album art"> | <img src="images/presto-controls.png" width="240" alt="Presto playback controls"> | <img src="images/presto-clock.png" width="240" alt="Presto clock, weather and presets"> |
+| <img src="images/presto-home.png" width="240" alt="Large clock and weather"> | <img src="images/presto-details.png" width="240" alt="Album art with track details"> | <img src="images/presto-art.png" width="240" alt="Album art only"> |
 
-| Presets | Inputs | More |
+| Controls | Favourites | Choose a WiiM |
 | --- | --- | --- |
-| <img src="images/presto-presets.png" width="240" alt="Presto presets"> | <img src="images/presto-inputs.png" width="240" alt="Presto inputs"> | <img src="images/presto-more.png" width="240" alt="Presto options"> |
+| <img src="images/presto-controls.png" width="240" alt="Playback controls"> | <img src="images/presto-presets.png" width="240" alt="Favourites"> | <img src="images/presto-choose-wiim.png" width="240" alt="List of WiiMs"> |
+
+| More | Input | Output |
+| --- | --- | --- |
+| <img src="images/presto-more.png" width="240" alt="More options"> | <img src="images/presto-inputs.png" width="240" alt="Inputs"> | <img src="images/presto-outputs.png" width="240" alt="Outputs"> |
+
+| Sleep timer | Controls when nothing is playing |
+| --- | --- |
+| <img src="images/presto-timer.png" width="240" alt="Sleep timer"> | <img src="images/presto-clock.png" width="240" alt="Clock, weather and presets"> |
 
 A new song shows its details for 10 seconds, then only the album art. Tap the art to bring the
 details back, and tap again for playback controls, **Favourites** (the WiiM's presets),

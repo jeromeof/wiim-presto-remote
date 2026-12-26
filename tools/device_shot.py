@@ -2,6 +2,7 @@
 import asyncio
 import binascii
 import sys
+import guard
 from app import App
 
 app = App()
@@ -35,6 +36,7 @@ async def main():
     task = asyncio.create_task(app.run())
     await script()
     task.cancel()
+    guard.stop()  # nothing feeds the watchdog once the app stops
 
 
 asyncio.run(main())
